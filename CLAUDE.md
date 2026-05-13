@@ -1,9 +1,17 @@
-# プロジェクト設定
+# Project Settings
 
-## 言語
+## Language
 
-このプロジェクトの言語は**日本語**とする。応答、コミットメッセージ、PR本文などはすべて日本語で記述すること。ユーザーが明示的に英語を指定した場合を除く。
+The default language for this project is **Japanese**. Responses, commit messages, PR descriptions, etc. should be written in Japanese unless the user explicitly specifies English.
 
 ## Skills
 
-`./skills/` ディレクトリにはスキル定義が言語別（`ja/`, `en/`）に格納されている。これらは**参照用ファイル**であり、起動時にコマンドやスラッシュコマンドとして**登録してはならない**。各プロジェクトにコピーまたはシンボリックリンクして使用することを想定している。
+The `./skills/` directory contains skill definitions organized by language (`ja/`, `en/`). These are **reference files** and must **not** be registered as commands or slash commands at startup. They are intended to be copied or symlinked into each project.
+
+## Skill Authoring Guidelines
+
+- New skills must be created in both `ja/` and `en/`
+- Skill content must follow these rules:
+  - Do not assume or reference any specific repository or project
+  - Respect the LLM files and SKILL rules of the target repository where the skill is executed; do not write anything that would conflict with them
+  - Ensure the skill works universally across any project
