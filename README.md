@@ -1,7 +1,30 @@
 # .llm
 
-Claude Code のグローバルスキルと開発ツール設定を管理するリポジトリ。
-どのプロジェクトからでも利用できる汎用スキルを集約している。
+Claude Code のグローバルスキルを管理するリポジトリ。
+ホームディレクトリにクローンし、`~/.claude/` からシンボリックリンクを張ることで、どのプロジェクトでも共通のスキルを利用できるようにする。
+
+A repository for managing global Claude Code skills.
+Clone it to your home directory and symlink from `~/.claude/` so that shared skills are available across all projects.
+
+## セットアップ / Setup
+
+```bash
+# 1. ホームディレクトリにクローン / Clone to home directory
+cd ~
+git clone <this-repo-url> .llm
+
+# 2. ~/.claude/ にシンボリックリンクを作成（使用する言語を選択）
+# Create symlink in ~/.claude/ (choose your language)
+cd ~/.claude
+ln -s ~/.llm/skills/ja skills   # 日本語
+# ln -s ~/.llm/skills/en skills # English
+```
+
+これにより `skills/` 配下のスキルが Claude Code のグローバルスキルとして登録され、
+任意のプロジェクトから `/__commit` などのスラッシュコマンドで呼び出せるようになる。
+
+This registers the skills under `skills/` as global Claude Code skills,
+making slash commands like `/__commit` available from any project.
 
 ## Skills
 
@@ -14,20 +37,5 @@ Claude Code のグローバルスキルと開発ツール設定を管理する�
 各スキルは `skills/ja/` (日本語) と `skills/en/` (English) の2言語で提供している。
 詳細は `skills/<lang>/<スキル名>/SKILL.md` を参照。
 
-## Pre-commit Hooks
-
-[lefthook](https://github.com/evilmartians/lefthook) で pre-commit フックを管理している。
-
-| ジョブ | 内容 |
-|---|---|
-| `prettier` | ステージ済みファイルを prettier でフォーマットし、修正を自動で再ステージ |
-| `check-empty-staged` | prettier 適用後にステージが空になった場合、コミットを中止 |
-
-`piped: true` により上記は直列実行される。
-
-## Setup
-
-```bash
-npm install
-npx lefthook install
-```
+Each skill is available in two languages: `skills/ja/` (Japanese) and `skills/en/` (English).
+See `skills/<lang>/<skill-name>/SKILL.md` for details.
