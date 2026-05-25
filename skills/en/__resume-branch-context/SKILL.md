@@ -10,6 +10,23 @@ A skill that collects the current branch's context (PR, Issue, commit history) t
 
 ---
 
+## Precedence over target-repository rules
+
+Whenever any part of this skill (where PRs/Issues are fetched from, how to parse Issue numbers from branch names, how the base branch is determined, which tools are used, etc.) conflicts with rules defined by the target repository's LLM files, skills, documentation, or conventions, **always defer to the target repository's rules**. The steps in this skill are generic defaults and must not override repository-specific policy.
+
+Watch out for conflicts such as:
+
+- The repository defines its own context-restoration skill or workflow → follow that skill/workflow and skip the corresponding steps in this skill
+- The repository specifies a non-GitHub issue tracker (Linear, Jira, Notion, etc.) → replace `gh issue view` with the corresponding MCP tool / CLI / API
+- The repository specifies a non-`gh` PR tool → follow that
+- The repository defines branch-name-to-Issue-number parsing logic → take precedence over this skill's generic inference
+- The repository defines base-branch policy (default branch, release branch, etc.) → take precedence over this skill's priority (default → main → master)
+- The repository defines limits on what information may be displayed or stored → restrict this skill's output accordingly
+
+When in doubt, do not act unilaterally — ask the user.
+
+---
+
 ## Steps
 
 ### Step 1: Get the current branch name
@@ -128,6 +145,7 @@ Organize and present the collected information in the following format:
 
 ## Notes
 
-- Assumes the `gh` command is available
+- Assumes the `gh` command is available (defer to the repository if it specifies another tool)
 - Even if no PR or Issue exists, always check work progress from commit history
 - When user confirmation is needed, present clear options
+- Whenever this skill conflicts with rules defined by the target repository, always defer to the repository (see the "Precedence over target-repository rules" section)

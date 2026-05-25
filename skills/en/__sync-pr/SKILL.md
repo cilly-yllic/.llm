@@ -10,6 +10,22 @@ Update an existing PR's title and body to match the latest changes on the curren
 Use this when code has been modified after the PR was created, to keep the PR body in sync with the current state.
 Includes Mermaid diagrams in the PR body based on the changes (GitHub renders them natively).
 
+## Precedence over target-repository rules
+
+Whenever any part of this skill (PR conventions and templates, whether and how to generate Mermaid diagrams, the section-classification heuristics, the PR update tool, push behavior, title conventions, etc.) conflicts with rules defined by the target repository's LLM files, skills, documentation, or conventions, **always defer to the target repository's rules**. The steps in this skill are generic defaults and must not override repository-specific policy.
+
+Watch out for conflicts such as:
+
+- The repository defines its own PR creation/update skill or workflow → follow that skill/workflow and skip the corresponding steps in this skill
+- The repository defines PR templates, required sections, or title conventions (prefix, Issue ID format, language) → take precedence over this skill's default structure
+- The repository defines Mermaid diagram policy (whether to generate, allowed types, colors/notation, size limits) → take precedence over this skill's defaults (generation conditions, color coding, stereotypes)
+- The repository forbids auto-updating PR bodies or editing certain sections → leave those sections alone and update only what is permitted
+- The repository specifies a PR update tool other than `gh pr edit` → use that instead
+- The repository defines auto-push policy (no auto-push, no direct push to certain branches, signed commits required, etc.) → follow it
+- The repository defines reviewer assignment, label workflows, or draft handling → either avoid changing these or limit changes to what the policy allows
+
+When in doubt, do not act unilaterally — ask the user.
+
 ## Steps
 
 ### 0. Collect repository conventions and retrieve existing PR
@@ -293,3 +309,4 @@ Once the PR is updated, report the following to the user:
 - Do not fully overwrite the existing PR body — use section-level diff updates. Do not delete image URLs, links, screenshots, or comments manually added by the user
 - Use `gh pr edit`, not `gh pr create` (this is an update to an existing PR)
 - Preserve any custom sections or free-form text in the existing PR body that are not defined in the template
+- Whenever this skill conflicts with rules defined by the target repository, always defer to the repository (see the "Precedence over target-repository rules" section)

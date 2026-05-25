@@ -13,5 +13,9 @@ The `./skills/` directory contains skill definitions organized by language (`ja/
 - New skills must be created in both `ja/` and `en/`
 - Skill content must follow these rules:
   - Do not assume or reference any specific repository or project
-  - Respect the LLM files and SKILL rules of the target repository where the skill is executed; do not write anything that would conflict with them
   - Ensure the skill works universally across any project
+  - **Explicitly document precedence over target-repository rules**: every SKILL.md must contain a "Precedence over target-repository rules" section that includes:
+    - The blanket rule: "whenever this skill's instructions conflict with the target repository's LLM files, skills, documentation, or conventions, always defer to the target repository"
+    - An enumeration of the skill-specific conflict scenarios (tools used, formats, flag behaviors, etc.)
+    - The fallback: "when in doubt, do not act unilaterally — ask the user"
+  - Include a reminder in the Notes section stating that the target repository takes precedence in case of conflict

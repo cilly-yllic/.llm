@@ -15,6 +15,23 @@ A skill that analyzes changes and generates an appropriate commit message follow
 
 ---
 
+## Precedence over target-repository rules
+
+Whenever any part of this skill (commit message conventions, the `Co-Authored-By` trailer, `--amend`/`--no-verify` handling, staging policy, push behavior, etc.) conflicts with rules defined by the target repository's LLM files, skills, documentation, or conventions, **always defer to the target repository's rules**. The steps in this skill are generic defaults and must not override repository-specific policy.
+
+Watch out for conflicts such as:
+
+- The repository defines its own commit skill or workflow → follow that skill/workflow and skip the corresponding steps in this skill
+- The repository specifies policy on `Co-Authored-By` lines, AI co-author attribution, or sign-offs → take precedence over this skill's `Co-Authored-By` trailer (forbid it, require a different format, require a sign-off, etc.)
+- The repository specifies commit message conventions (Conventional Commits, prefixes, language, required body sections, etc.) → follow them
+- The repository specifies policy on `--amend`, `--no-verify`, or force push → override this skill's "do not use" defaults (whether to explicitly allow or forbid them)
+- The repository defines sensitive-file lists or staging methods (require `git add -p`, exclude specific paths, etc.) → follow them
+- The repository defines push automation policy (no auto-push, no direct push to certain branches, etc.) → follow it
+
+When in doubt, do not act unilaterally — ask the user.
+
+---
+
 ## Steps
 
 ### Step 1: Assess the current state
@@ -129,3 +146,4 @@ git push
 - If a pre-commit hook fails, fix the issue and create a **new commit** (do not `--amend`)
 - Do not use `--no-verify`
 - Do not push to remote unless the `push` option is specified
+- Whenever this skill conflicts with rules defined by the target repository, always defer to the repository (see the "Precedence over target-repository rules" section)
