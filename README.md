@@ -34,6 +34,9 @@ making slash commands like `/__commit` available from any project.
 | `__sync-pr`               | `/__sync-pr`               | 既存PRのタイトル・本文を最新の変更内容に同期する。リポジトリのPRテンプレートやスキルを尊重し、Mermaid図表も自動生成             |
 | `__resume-branch-context` | `/__resume-branch-context` | 現在のブランチのPR・Issue・コミット履歴を収集し、作業コンテキストを復元する                                                     |
 | `__maintain-issues`       | `/__maintain-issues`       | openなIssueを一括メンテナンス。Close候補検出・ラベル妥当性チェック・チェックボックス自動チェック・重複Issue検出を順に実行する   |
+| `__create-issue`          | `/__create-issue`          | ユーザーの要求を分析し、リポジトリの規約に従ってIssueを作成する。複数事項の分割提案・既存Issueとの重複チェックに対応            |
+| `__switch-issue`          | `/__switch-issue`          | 指定されたIssueに対応するブランチへ切り替え、作業コンテキストを準備する                                                         |
+| `__release`               | `/__release`               | コミット→PR作成（squash merge）→タグ採番→push/publishを一括実行するリリースワークフロー。`--tag`・`--publish` オプション対応    |
 
 各スキルは `skills/ja/` (日本語) と `skills/en/` (English) の2言語で提供している。
 詳細は `skills/<lang>/<スキル名>/SKILL.md` を参照。
