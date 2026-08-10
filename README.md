@@ -37,6 +37,8 @@ making slash commands like `/__commit` available from any project.
 | `__create-issue`          | `/__create-issue`          | ユーザーの要求を分析し、リポジトリの規約に従ってIssueを作成する。複数事項の分割提案・既存Issueとの重複チェックに対応            |
 | `__switch-issue`          | `/__switch-issue`          | 指定されたIssueに対応するブランチへ切り替え、作業コンテキストを準備する                                                         |
 | `__release`               | `/__release`               | コミット→PR作成（squash merge）→タグ採番→push/publishを一括実行するリリースワークフロー。`--tag`・`--publish` オプション対応    |
+| `__pr-review-loop`        | `/__pr-review-loop`        | 対象PRのDevinレビュー対応ループを自動実行。レビュー確認→修正push→スレッド返信/resolve→再レビュー・CI監視を全解消まで繰り返す   |
+| `__debug-compare`         | `/__debug-compare`         | 「環境Aでは動くのに環境Bでは失敗する」型の問題の比較デバッグ手順。エラーの主語の所在確認と両側での同一チェック表を強制する      |
 
 各スキルは `skills/ja/` (日本語) と `skills/en/` (English) の2言語で提供している。
 詳細は `skills/<lang>/<スキル名>/SKILL.md` を参照。
