@@ -171,6 +171,22 @@ Record each finding **only after actually reading the code at the location and c
 - **Do not propose preference-only changes or refactoring whose benefit cannot be explained**
 - Do not treat inference as fact. Label anything without confirmed evidence "not verified"
 
+#### Fix outlook
+
+Avoid unproductive fixes that chase branches that almost never occur (timing gaps, effectively unreachable else branches) and open new holes or spread into unrelated changes along the way. To do so, **establish the fix outlook for each finding before choosing a recommendation**.
+
+- Establish the outlook by checking:
+  - **Frequency and harm**: does it occur in normal use, or almost never? What is the harm when it does, and is it reversible?
+  - **Steps to close it**: how would it be fixed, what remains to be done, and would a single fix close it?
+  - **Side effects**: would the fix open another hole?
+  - **Spread**: which files and features would it reach? Would it touch parts unnecessary for the original purpose?
+- From the outlook, recommend one of:
+  - **Fix**: occurs in normal use, or **is extremely rare but is expected to be closed by a single fix (just a little more work)**
+  - **Leave in a comment and an Issue**: extremely rare, and fixing it is expected to open holes or spread into unnecessary parts. Recording the triggering condition, the harm, and the reason for not fixing in a code comment and an Issue is enough
+  - **Needs a decision**: extremely rare but with irreversible harm (data loss, leakage, unintended approval, etc.) and not closable with a small fix. Present the outlook and options (split the scope, redesign, accept) and leave it to the user
+- **Do not cut mechanically by frequency or review-round count alone.** Neither "rare, so skip" nor "flagged, so fix" — base it on the outlook
+- Apply the same thinking to the inspection itself. If confirming a rare branch is expected to balloon, record it as "not verified" and move on
+
 ### Step 5: Report
 
 Report in the following format. If the repository defines a report template or destination, follow it.
@@ -202,7 +218,8 @@ Report in the following format. If the repository defines a report template or d
 - Problem and evidence: <what is wrong; the code / execution result that shows it>
 - Triggering condition: <which action, data, or timing causes it>
 - Impact on users / operations: <nature and extent of impact>
-- Recommended action: <fix approach; keep concrete changes brief>
+- Fix outlook: <frequency and harm / closable by a single fix? / opens other holes? / spread>
+- Recommended action: Fix / Leave in a comment and an Issue / Needs a decision — <fix approach or reason to leave it; keep concrete changes brief>
 - Verification status: verified / not verified (<reason>)
 
 ### [Medium] ...
@@ -255,7 +272,7 @@ Skip when `--create-issues` is not given, but add a one-line note at the end of 
    - **File these Issues**
    - **Adjust the selection** — the user specifies what to include or exclude
    - **Do not file Issues**
-5. After approval, follow the `__create-issue` skill to create one Issue per target. Copy the relevant finding from the report into each (location, problem and evidence, triggering condition, impact, recommended action, verification status). Do not skip `__create-issue`'s duplicate check against existing Issues
+5. After approval, follow the `__create-issue` skill to create one Issue per target. Copy the relevant finding from the report into each (location, problem and evidence, triggering condition, impact, fix outlook, recommended action, verification status). Do not skip `__create-issue`'s duplicate check against existing Issues
 6. Present the created Issue numbers / URLs linked to each finding in the report
 
 ---
@@ -269,6 +286,7 @@ Skip when `--create-issues` is not given, but add a one-line note at the end of 
 - Do not treat inference as fact; label unverified findings "not verified"
 - Do not propose preference-only changes or refactoring whose benefit cannot be explained
 - Do not inflate the finding count; merge findings sharing a root cause
+- For branches that almost never occur, establish the outlook before recommending a fix: fix if a single fix closes it; leave it in a comment and an Issue if holes or scope would grow
 - Never declare "no problems" in a way that covers uninspected areas
 - Issue creation has external effects, so it always requires user approval
 - Whenever this skill conflicts with rules defined by the target repository, always defer to the repository (see the "Precedence over target-repository rules" section)

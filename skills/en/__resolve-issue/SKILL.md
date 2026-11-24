@@ -188,6 +188,7 @@ After the PR is created, have a **separate reviewer** review it. By default, lau
 - Scope: spec violations, bugs, security, data inconsistency, regressions in existing functionality, critical verification gaps
 - Every finding must include **location, evidence, triggering condition, and impact**. Findings without evidence must be labeled as "speculative"
 - Classify each finding as **required** (blocks merge) or **optional** (preference / suggestion)
+- Attach a **fix outlook** to every finding (frequency and harm, whether a single fix closes it, whether it opens other holes, how far the change spreads)
 - Return all findings **as one complete batch**. Do not return them one at a time
 
 **Receiving the review**: Take the findings as a batch only after the full review pass is complete. Never fix and re-review finding by finding.
@@ -196,8 +197,11 @@ After the PR is created, have a **separate reviewer** review it. By default, lau
 
 1. Evaluate each finding and classify it:
    - **Accepted**: location, evidence, triggering condition, and impact are sound, and it falls within the Step 3-4 scope
+   - **Leave**: the finding holds, but it is extremely rare and fixing it is expected to open other holes or spread into unnecessary parts
+   - **Needs a decision**: extremely rare but with irreversible harm (data loss, leakage, unintended approval, etc.) and not closable with a small fix
    - **Rejected**: no evidence, the triggering condition cannot actually occur, out of scope (preference / optional suggestion), or outside the task's scope
-2. For rejected findings, **leave a brief reason** (PR comment or progress record)
+   Decide between accepting and leaving by **establishing the fix outlook before fixing** (how to fix it, what remains to close it, whether it opens other holes, how far it spreads). **Accept even an extremely rare case if a single fix (just a little more work) is expected to close it.** Do not cut mechanically by frequency or review-round count alone, and do not keep chasing branches that almost never occur while widening holes or scope with each fix
+2. For rejected findings, **leave a brief reason** (PR comment or progress record). For "Leave" findings, record the triggering condition, the harm, and the reason for not fixing in a code comment and an Issue ("Out-of-scope items", Step 4), and never make them a condition for merge. For "Needs a decision", present the outlook and options and ask the user
 3. Never make preferences or optional suggestions a condition for merge. Record worthwhile ones under "Out-of-scope items" (Step 4)
 4. Fix all accepted findings **together**, run the related verifications (same scope as Step 3-2, widened if the impact grew), then commit and push
 
@@ -208,7 +212,8 @@ Re-review only if any findings were accepted. If none were, proceed to Step 3-7.
 - Focus the re-review on **whether the previous findings are resolved** and **whether the fixes introduced new problems**. Hand the reviewer the previous findings list, the accept / reject decisions, and the diff since the previous review
 - Widen the review scope only if the fixes expanded the impact area
 - Limit "fix → re-review" cycles to **2 after the first review** as a rule
-- If **required** findings remain after 2 cycles, put the PR **On hold**, record the unresolved items and reasons in the progress table, and report to the user. Do not merge a held PR; ask the user whether to continue with the next PR
+- Treat 2 cycles as a **checkpoint for redoing the outlook**, not a cutoff. If **required** findings remain after 2 cycles, redo the Step 3-5 outlook as a whole. Continue if one more fix is expected to close them. If findings keep hitting the same place, or each fix widens the scope, consider removing the widened part, splitting the scope, or redesigning, and move extremely rare cases to "Leave"
+- If convergence is still not in sight, put the PR **On hold**, record the unresolved items and reasons in the progress table, and report to the user. Do not merge a held PR; ask the user whether to continue with the next PR
 
 #### Step 3-7: Final verification
 
@@ -330,6 +335,7 @@ Report **concisely**:
 
 - Destructive or externally visible operations (merging PRs, closing Issues) always require user approval unless `--auto-merge` is given
 - Never use force push, `--no-verify`, or `--amend` (except on a commit you just created yourself)
+- For branches that almost never occur, establish the outlook before deciding: fix if a single fix closes it; leave it in a comment and an Issue if holes or scope would grow
 - Do not accept reviewer findings unconditionally; likewise, do not treat the Issue text or prior investigation results as unconditionally correct
 - On error, stop immediately and report to the user along with the progress table. Do not attempt automatic recovery (rollback, etc.)
 - Assumes the `gh` command is available (defer to the repository if it specifies another tool)
